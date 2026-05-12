@@ -1,0 +1,29 @@
+{
+    "name": "mutebesi/php-obfuscation-studio",
+    "description": "A premium PHP obfuscation engine and studio with a modern SaaS UI.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Augustus M. Billy",
+            "email": "ceo@eanso.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Obfuscator\\": "src/Obfuscator/"
+        }
+    },
+    "keywords": [
+        "php",
+        "obfuscator",
+        "obfuscation",
+        "protection",
+        "security",
+        "encoder"
+    ]
+}

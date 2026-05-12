@@ -1,0 +1,16 @@
+# Composer
+vendor/
+composer.lock
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Local testing
+sample_test.php
+temp/
+*.log

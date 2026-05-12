@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Primary Meta Tags -->
+    <title>PHP Obfuscation Studio | Professional Code Protection & Security</title>
+    <meta name="title" content="PHP Obfuscation Studio | Professional Code Protection & Security">
+    <meta name="description" content="Secure your PHP intellectual property with our premium, offline-first obfuscation studio. Features multi-layer protection, anti-debugging, and integrity checks.">
+    <meta name="keywords" content="php obfuscator, code protection, php security, source code encryption, anti-debugging, self-tamper protection, offline obfuscation">
+    <meta name="author" content="Augustus M. Billy">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pos.mutebesi.com/">
+    <meta property="og:title" content="PHP Obfuscation Studio | Professional Code Protection">
+    <meta property="og:description" content="The ultimate offline fortress for your PHP source code. Protect your IP today.">
+    <meta property="og:image" content="https://pos.mutebesi.com/assets/img/og-image.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://pos.mutebesi.com/">
+    <meta property="twitter:title" content="PHP Obfuscation Studio | Professional Code Protection">
+    <meta property="twitter:description" content="The ultimate offline fortress for your PHP source code. Protect your IP today.">
+    <meta property="twitter:image" content="https://pos.mutebesi.com/assets/img/og-image.png">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- Fonts (Online with system fallbacks) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --font-fallback: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono-fallback: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        }
+    </style>
+    
+    <!-- Lucide Icons (Local) -->
+    <script src="assets/vendor/lucide.min.js"></script>
+</head>
+<body class="no-wrap-text">
+    <div class="app-container">
+        <!-- Sidebar / Header -->
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1 class="logo-full">PHP Obfuscation <span>Studio</span></h1>
+                <h1 class="logo-short">POS</h1>
+            </div>
+            <div class="header-actions">
+                <button id="btn-docs" class="btn-text">
+                    <i data-lucide="help-circle"></i> <span class="nav-text">Documentation</span>
+                </button>
+                <div class="divider"></div>
+                <select id="theme-select" title="Select UI Theme">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                    <option value="midnight">Midnight</option>
+                    <option value="cyberpunk">Cyberpunk</option>
+                    <option value="nord">Nord</option>
+                    <option value="solarized">Solarized</option>
+                    <option value="amethyst">Amethyst</option>
+                </select>
+                <div class="divider"></div>
+                <button id="extreme-mode-toggle" class="btn-secondary">
+                    <i data-lucide="shield-alert"></i>
+                    <span class="nav-text">Extreme Mode</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- Left Panel: Input -->
+            <section class="panel panel-input" aria-labelledby="input-title">
+                <div class="panel-header">
+                    <div class="panel-title" id="input-title">
+                        <i data-lucide="code-2"></i>
+                        <span>Source Code</span>
+                    </div>
+                    <div class="panel-actions">
+                        <button id="btn-upload" class="btn-text" title="Upload PHP File">
+                            <i data-lucide="upload"></i> <span class="nav-text">Upload</span>
+                        </button>
+                        <button id="btn-clear" class="btn-text" title="Clear Editor">
+                            <i data-lucide="trash-2"></i> <span class="nav-text">Clear</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="editor-container" id="input-editor-wrapper">
+                    <input type="file" id="file-picker" accept=".php" style="display: none;">
+                    <textarea id="php-input" placeholder="Paste your PHP code here..." aria-label="PHP Source Code Input"></textarea>
+                    <div class="drag-overlay">
+                        <i data-lucide="file-up"></i>
+                        <span>Drop PHP file here</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Panel: Settings -->
+            <section class="panel panel-settings" aria-labelledby="settings-title">
+                <div class="panel-header">
+                    <div class="panel-title" id="settings-title">
+                        <i data-lucide="sliders-horizontal"></i>
+                        <span>Security & Transformation</span>
+                    </div>
+                </div>
+                <div class="settings-content">
+                    <div class="settings-group">
+                        <label class="group-label">Editor Settings</label>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-name">Text Wrapping</span>
+                                <span class="setting-desc">Wrap long lines of code</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="opt-text-wrap" aria-label="Toggle Text Wrapping">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <label class="group-label">Core Cleanup</label>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-name">Comment Stripping</span>
+                                <span class="setting-desc">Removes all documentation</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="opt-comment-stripping" checked aria-label="Toggle Comment Stripping">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-name">Whitespace Stripping</span>
+                                <span class="setting-desc">Minifies and compresses layout</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="opt-whitespace-stripping" checked aria-label="Toggle Whitespace Stripping">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <label class="group-label">Obfuscation Layer</label>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-name">Variable Renaming</span>
+                                <span class="setting-desc">Cryptic token conversion</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="opt-var-renaming" checked aria-label="Toggle Variable Renaming">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-name">String Encoding</span>
+                                <span class="setting-desc">Hexadecimal conversion</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="opt-str-encoding" checked aria-label="Toggle String Encoding">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-name">Constant Math</span>
+                                <span class="setting-desc">Opaque numerical expressions</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="opt-constant-obfuscation" checked aria-label="Toggle Constant Math">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <label class="group-label">Security Layer</label>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-name">Integrity Protection</span>
+                                <span class="setting-desc">Self-checksum validation</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="opt-integrity-protection" aria-label="Toggle Integrity Protection">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-name">Anti-Debugging</span>
+                                <span class="setting-desc">Block Xdebug/Debugger</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="opt-anti-debugging" aria-label="Toggle Anti-Debugging">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-name">Junk Code</span>
+                                <span class="setting-desc">Dead code injection</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="opt-junk-code" aria-label="Toggle Junk Code">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <label class="group-label">Wrapper Layer</label>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-name">Gzip Compression</span>
+                                <span class="setting-desc">gzinflate() wrapper</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="opt-gzip-compression" aria-label="Toggle Gzip Compression">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-name">Base64 Wrapper</span>
+                                <span class="setting-desc">eval(base64_decode())</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="opt-base64-wrapper" aria-label="Toggle Base64 Wrapper">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <label class="group-label">Obfuscation Strength</label>
+                        <div class="range-container">
+                            <input type="range" id="strength-slider" min="1" max="10" value="5" aria-label="Obfuscation Strength Slider">
+                            <div class="range-labels">
+                                <span>Low</span>
+                                <span id="strength-value">Balanced</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-zone">
+                        <button id="btn-obfuscate" class="btn-primary">
+                            <i data-lucide="zap"></i>
+                            Obfuscate Now
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Output -->
+            <section class="panel panel-output" aria-labelledby="output-title">
+                <div class="panel-header">
+                    <div class="panel-title" id="output-title">
+                        <i data-lucide="file-code-2"></i>
+                        <span>Obfuscated Output</span>
+                    </div>
+                    <div class="panel-actions">
+                        <button id="btn-copy" class="btn-text" title="Copy to Clipboard">
+                            <i data-lucide="copy"></i> <span class="nav-text">Copy</span>
+                        </button>
+                        <button id="btn-download" class="btn-text" title="Download Obfuscated PHP">
+                            <i data-lucide="download"></i> <span class="nav-text">Download</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="editor-container" id="output-editor-wrapper">
+                    <pre id="php-output-display" aria-label="Obfuscated Output Display"><code class="language-php"></code></pre>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Panel: Logs & Stats -->
+        <footer class="app-footer" id="app-footer">
+            <button id="btn-footer-toggle" class="btn-footer-toggle" title="Toggle Stats & Logs">
+                <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="footer-stats">
+                <div class="stat-item">
+                    <span class="label">Original Size:</span>
+                    <span id="stat-orig-size" class="value">0 KB</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">New Size:</span>
+                    <span id="stat-new-size" class="value">0 KB</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Strength:</span>
+                    <span id="stat-strength" class="value">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Readability:</span>
+                    <div class="readability-meter">
+                        <div id="readability-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-logs" id="log-container">
+                <div class="log-entry">System initialized. Ready for obfuscation.</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Documentation Modal -->
+    <div id="docs-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="docs-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="docs-title"><i data-lucide="shield-check"></i> Security & Protection Guide</h2>
+                <button id="btn-close-docs" class="btn-icon" aria-label="Close Documentation"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <section class="docs-hero">
+                    <h3>Why Obfuscate Your PHP?</h3>
+                    <p>In the world of commercial software, shipping readable source code is like leaving your vault open. PHP Obfuscation Studio transforms your Intellectual Property into an unreadable, tamper-proof fortress, preventing theft, unauthorized licensing bypasses, and logic leaks.</p>
+                </section>
+
+                <div class="docs-grid">
+                    <div class="docs-card">
+                        <div class="card-icon"><i data-lucide="eraser"></i></div>
+                        <h4>Core Cleanup</h4>
+                        <p>Eliminate developer "bread crumbs" by stripping documentation and minifying structure.</p>
+                        <ul class="docs-list">
+                            <li><strong>Stealth:</strong> Removes developer notes and TODOs.</li>
+                            <li><strong>Density:</strong> Compacts code to reduce payload size.</li>
+                        </ul>
+                    </div>
+
+                    <div class="docs-card">
+                        <div class="card-icon"><i data-lucide="refresh-cw"></i></div>
+                        <h4>Obfuscation Layer</h4>
+                        <p>Crypographic-level transformation of the script's core components.</p>
+                        <ul class="docs-list">
+                            <li><strong>Tokenization:</strong> Renames variables to opaque hex strings.</li>
+                            <li><strong>Data Hiding:</strong> Strings and numbers are hidden via escape sequences.</li>
+                        </ul>
+                    </div>
+
+                    <div class="docs-card">
+                        <div class="card-icon"><i data-lucide="lock"></i></div>
+                        <h4>Security Layer</h4>
+                        <p>Active defenses that monitor and guard the runtime environment.</p>
+                        <ul class="docs-list">
+                            <li><strong>Self-Tamper:</strong> Checks if the file was modified.</li>
+                            <li><strong>Anti-Debug:</strong> Blocks Xdebug and reverse-engineering.</li>
+                        </ul>
+                    </div>
+
+                    <div class="docs-card">
+                        <div class="card-icon"><i data-lucide="archive"></i></div>
+                        <h4>Wrapper Layer</h4>
+                        <p>Final packaging that encapsulates the entire logic into a single line.</p>
+                        <ul class="docs-list">
+                            <li><strong>Gzip/B64:</strong> Compresses logic into an unreadable blob.</li>
+                            <li><strong>One-Line Executor:</strong> Single-point entry for better stealth.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <section class="docs-tips">
+                    <h3><i data-lucide="lightbulb"></i> Pro Tips for Maximum Protection</h3>
+                    <div class="tip-item">
+                        <strong>Layering is Key:</strong> Don't just use one technique. Combine <em>Variable Renaming</em> with <em>Gzip Wrapping</em> and <em>Integrity Protection</em> for the highest level of security.
+                    </div>
+                    <div class="tip-item">
+                        <strong>Dynamic Code:</strong> If you use <code>extract()</code> or <code>compact()</code>, test your code after variable renaming to ensure dynamic references still work.
+                    </div>
+                </section>
+
+                <div class="docs-cta">
+                    <p>Ready to secure your IP? Close this guide and activate <strong>Extreme Mode</strong> to see the fortress in action.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
